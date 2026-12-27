@@ -1,92 +1,98 @@
 # Silver Palace HUD
 
-Bu klasör üç Aurora modunun güncel Lua kaynaklarını, arayüz çizim kodlarını, derleme araçlarını ve çevrimdışı testlerini içerir. Modlar ayrı ayrı çalışır. Kaynaklar ve testler için geçici çalışma klasörlerine ihtiyaç yoktur.
+Lua sources, drawing code, build tools and offline tests of three Aurora mods. Each mod works on its own.
 
-| Mod | Kısayol | İşlev |
+| Mod | Keys | What it does |
 | --- | --- | --- |
-| Swap Ready 1.1.1 | Ctrl + Home | Geçişi engellenen karakterin portresini grileştirir. |
-| Ult Ready 1.8.0 | Ctrl + End | Portrenin üzerinde şampanya tonunda bir yay, son iki saniyede saliseleri de gösteren sayaç, hazır olunca sabit bir elmas gösterir. |
-| Skill Cooldowns 2.2.0 | Ctrl + Insert, menü: Ctrl + Delete | Her portrenin sağ kenarına o karakterin oyundaki kendi beceri çubuğunu (kılıç, yay, mermi yuvaları, gül...) küçültüp kıvırarak yerleştirir. Menüden tek tek karakterler gizlenebilir. |
+| Swap Ready 1.1.1 | Ctrl + Home | Greys out the portrait of a character you cannot swap to. |
+| Ult Ready 1.8.0 | Ctrl + End | Shows a champagne-coloured arc above the portrait, a timer with hundredths in the last two seconds, and a steady diamond when the ultimate is ready. |
+| Skill Cooldowns 2.2.0 | Ctrl + Insert, menu: Ctrl + Delete | Shrinks each character's own in-game skill bar (sword, bow, shell chambers, rose...) and bends it around the right side of the portrait. The menu hides single characters. |
 
-Aç/kapat kısayolları oyun oturumu boyunca geçerlidir. Menüdeki seçimler kalıcıdır. Modları kalıcı olarak Aurora üzerinden açıp kapatabilirsin. Modların çalışması için teşhis modu gerekmez.
+The on/off keys last for the game session. The choices in the menu are permanent. To switch a mod on or off for good, use Aurora. The mods do not need a diagnostic mode.
 
-## Göstergeler
+## Indicators
 
-Göstergeler doğrudan Lua ile Unreal'ın UMG bileşenlerinden oluşturulur. Oyun paketlerinde yalnızca Lua modülleri bulunur. Beceri çubukları oyunun kendi dokularıdır: mod onları yolundan yükler, hiçbir resim dosyası taşımaz. Aurora mod listesindeki mevcut ikonlar ayrı tutulur.
+The indicators are built directly from Lua with Unreal's UMG widgets. The game packages contain only Lua modules. The skill bars use the game's own textures: the mod loads them by path and ships no image files. The icons in Aurora's mod list are kept separately.
 
-- İki saniyeden fazla süre varken üstteki sayı bir sonraki tam saniyeye yuvarlanır. Son iki saniyede kalan süre `2.00`, `1.87`, `0.43` biçiminde görünür. Mod bu aralıkta her karede oyundan güncel süreyi alır. Görülebilen adımlar oyunun veri yenileme hızına ve kare hızına bağlıdır. Saat durursa sayı da durur. Süre bitmeden `0.00` görünmez. Sayaç 99 saniyenin üzerinde 99+ gösterir. Oyunun kendi PC göstergesi gibi, süre deposunun sıfır ve tam dolu değerlerini bekleme dışında kabul eder. Enerji tam doluysa ve bilinen bir bekleme yoksa yayın tepesinde tek bir elmas görünür. Ult Ready açıkken oyunun sarı ulti alevi gizlenir. Ctrl + End ile kapatıldığında eski opaklığına döner. Oyunun seçili karaktere verdiği arka ışık korunur. Daha önce aktif görülen bir sayaçtan veri kesilirse sayı gizlenir, süre bitmiş kabul edilmez.
-- Sağ kenardaki çubuk, karakter sahadayken ekranın altında gördüğün çubuktur. Parçaların yeri ve boyu oyunun kendi arayüz ağacından alındı, sonra portrenin çevresine büküldü: oyundaki sol uç yukarıda, sağ uç aşağıdadır. Dolgu E çubuğunun gerçek doluluğudur.
-- Sönük çerçeve E'nin henüz hazır olmadığını, parlak çerçeve kullanılabildiğini gösterir. Oyunda sönük ve parlak çerçeve dokusu olan karakterlerde bu iki doku, diğerlerinde aynı dokunun açık tonu kullanılır. Animasyon, hedef ve kombo koşulları kullanımı yine de etkileyebilir.
-- Mermi, pil, yaprak, kanat gibi parçalar yalnızca oyunun çubuğunda da varsa çizilir. Parlak parça dolu, koyu parça boştur. Şişeler aşağıdan yukarı dolar. Çubuk can halkasına, ulti yayına ve numara kutusuna değmez.
-- `~4s` yaklaşık dört saniye demektir. E sayacı, kullanım eşiği biliniyorsa ve kaynak en az beş örnekte, en az 0,55 saniye boyunca düzenli doluyorsa çubuğun alt ucunun solunda görünür. Çubuk bu sırada görünmeye devam eder.
-- Kurallar oyunun kendi beceri çubuğu kodundan alındı (aşağıdaki tablo). Yedekteki karakterler de canlı okunur. Tek istisna Tinsley: oyun mermi yuvalarını yalnızca o sahadayken bildirir, yedekteyken son görülen yuvalar kalır. Hiç sahaya çıkmadıysa ve mermi deposu boşsa yuvalar boş çizilir, depo doluysa bir şey gösterilmez. Veri vermeyen, boş, yasaklı veya ölü yuvalarda gösterge gizlenir. Wanted Poster modunda (Hilbert oteli) göstergeler bilerek gizlidir.
-- Her mod portre panelinin ekrandaki eğimini iki eksende ölçüp yalnızca kendi göstergelerini düzeltir. 1080p oyun içi kontrolde 100 yerel birim yaklaşık 60 ekran pikseline karşılık geldi. Üstteki ulti yayı 5,2 birim (yaklaşık 3,1 piksel) kalınlığındadır. Kalınlık dışa doğru artar ve can halkasıyla arasındaki boşluk sabit kalır. Ulti ve E sayaçlarında oyunun yazı tipi 20 ve 16 boyutlarında kullanılır. Ekran ölçeği ve oyunun kendi arayüz ayarları fiziksel piksel sayısını etkileyebilir.
+- **Ultimate timer:** Above two seconds, the number is rounded up to the next full second. In the last two seconds it reads like `2.00`, `1.87` or `0.43`, and the mod asks the game for the current time on every frame. The steps you see depend on the game's data rate and your frame rate. If the clock stops, the number stops too. `0.00` never appears before the time is over. Above 99 seconds the timer shows `99+`. Like the game's own PC indicator, it treats an empty and a full time depot as "no cooldown". If a running timer loses its data, the number disappears, and the cooldown is not assumed to be over.
+- **Ultimate ready:** A single diamond appears at the top of the arc when the energy is full and no cooldown is known. While Ult Ready is on, it hides the game's yellow ultimate flame. Switching it off with Ctrl + End restores the flame's original opacity. The light behind the selected character stays.
+- **Skill bar:** The bar on the right side is the one you see at the bottom of the screen while that character is on the field. The position and size of its parts come from the game's own widget tree and are then bent around the portrait: the left end of the original is at the top, the right end at the bottom. The filling is the real level of the E bar.
+- **Frame:** A dim frame means E is not ready yet, a bright one means it can be used. Characters with separate dim and bright frame textures in the game use both. The others use a lighter tint of the same texture. Animations, targets and combo conditions can still prevent the use.
+- **Extra parts:** Bullets, batteries, petals, wings and similar parts are drawn only if the game's bar has them. A bright part is full, a dark one is empty. Bottles fill from the bottom up. The bar never touches the HP ring, the ultimate arc or the number box.
+- **E timer:** `~4s` means about four seconds. It appears to the left of the bar's lower end, if the threshold for using E is known and the energy has risen steadily for at least five samples and 0.55 seconds. The bar stays visible next to it.
+- **Rules:** They come from the game's own skill bar code (see the table below). Characters in reserve are read live too. Tinsley is the only exception: the game reports her shell chambers only while she is on the field, so in reserve the last known chambers stay. If she has not been on the field yet, the chambers are drawn empty when her ammo depot is empty, and nothing is shown when it is not. The indicator is hidden for slots that are empty, banned, dead or without data. It is hidden on purpose in the Wanted Poster mode (Hilbert Hotel).
+- **Geometry:** Each mod measures the tilt of the portrait panel on both axes and corrects only its own indicators. In the 1080p in-game check, 100 local units were about 60 screen pixels. The ultimate arc is 5.2 units thick (about 3.1 pixels). Extra thickness grows outward, so the gap to the HP ring stays the same. The ultimate and E timers use the game's font at sizes 20 and 16. The screen scale and the game's own interface settings can change the number of physical pixels.
 
-## Karakter menüsü
+## Character menu
 
-Ctrl + Delete, Skill Cooldowns'un İngilizce menüsünü açar ve kapatır. X, menünün dışına tıklamak ve Esc de kapatır.
+Ctrl + Delete opens and closes the menu of Skill Cooldowns. The X button, a click outside the menu and Esc close it as well.
 
-- Üst sırada aktif takım, altında oyundaki 20 karakter yuvarlak avatarlarıyla durur. Dedektif bir kez, oyuncunun kendi görünümüyle listelenir. Bensen'in bu sürümde avatarı olmadığı için listede yoktur.
-- Avatara tıklamak o karakterin bütün göstergesini gizler, tekrar tıklamak geri getirir. Gizlenen karakter gri görünür.
-- Kendi enerjisi olan ikinci bir göstergesi (mermi, çiçek, pil, şişe, ok...) olan 12 karakterin avatarında küçük bir daire vardır. Küçük daire yalnızca bu ikinci göstergeyi açıp kapatır. Karakter gizliyken küçük daire açılırsa yalnızca ikinci gösterge görünür.
-- Seçimler oyunun Saved dizinindeki `SkillCooldowns/hidden.txt` dosyasında satır satır tutulur (`Munin`, `Munin.extra`). Dosya silinirse her şey yeniden görünür.
+- The active team is in the top row. Below it are the 20 characters of the game, shown as round portraits. The detective is listed once, with the player's own appearance. Bensen has no portrait in this version of the game and is not listed.
+- A click on a portrait hides the whole indicator of that character. Another click brings it back. Hidden characters are grey.
+- 12 characters have a second gauge with its own energy, such as bullets, flowers, batteries, a bottle or an arrow. Their portraits have a small circle that switches only this second gauge. If you switch it on while the character is hidden, only the second gauge is shown.
+- The choices are stored line by line in `SkillCooldowns/hidden.txt` in the game's Saved folder (`Munin`, `Munin.extra`). Delete the file to show everything again.
 
-## Karakter çubukları
+## Character bars
 
-"Hazır" sütunu parlak çerçevenin koşuludur. Adlar oyunun iç adlarıdır.
+The "Ready" column is the condition for the bright frame. The names are the game's internal names.
 
-| Karakter | Çubuğun biçimi | Dolgu | Hazır | Ek parçalar |
+| Character | Shape of the bar | Filling | Ready | Extra parts |
 | --- | --- | --- | --- | --- |
-| Munin (dedektif) | Ok uçlu lacivert çubuk | Güçlü mermi şarjı | En az 1 mermi veya şarj dolu | 6 mermi |
-| Gratia | Kılıç | Enerji | Dolu | yok |
-| SuSan | İnce çubuk ve üstünde yay | Enerji | Dolu veya basılı E dolu | 2 kanat (basılı E yarıları) + ok (şarjlı saldırı) |
-| Tinsley | Mermi yuvaları ve silah | yok | Yuvaların kendisi gösterir | 3 yuva (üçlü atış üç mermi) + şarjlı mermi |
-| Alf | Çiçekli, 6 bölmeli pembe çubuk | Pompalı, silah değişince alev makinesi | Dolu* | 6 çiçek, altısı dolunca uyanan yüz |
-| Argos | Ejder kabzalı tüfek | Enerji | Dolu | Çiçek: en az bedel sağlandı |
-| Ashley | Turuncu tüfek | Enerji, 2. silahta işaret fişeği | %25 üstü, 2. silahta dolu | 5 kademede yanan 9 kılıç |
-| Bentham | Orak | İki yarım | Yarım | 6 puan |
-| Cordelia | Motorlu testere | Üç kademe | Dolu* | 2 işaret + testere diski |
-| Cynthia | Balık kuyruklu turuncu çubuk | Enerji | Dolu* | Şişe (dolar) |
-| Faessy | Kanatlı ve çiçekli çubuk | Enerji | Çerçeve E ile değil, kalkan doldukça yanar | Yüz: çubuk yarıyı geçti |
-| Firtho | Makas saplı bıçak | Enerji | Oyunun eşiği (%55) | yok |
-| Grimm | Tabanca | İki yarım | Yarım | 3 pil |
-| Gucia | İnce çubuk | Enerji | Dolu veya ZanShin etkin | ZanShin şişesi (dolar) |
-| Lisa | Şarj cihazı | Enerji | Dolu | 3 şarjlı saldırı bölmesi |
-| Lorin | Tüfek | Enerji | Dolu veya 2 küre | 2 küre |
-| Morgane | Ejder iskeleti | Enerji | %60 | yok |
-| Rex | Zincirli iki sopa | İki yarım, hazır olunca kırmızı | Yarım veya 3 yıldız | 3 yıldız (içi boş parlak yıldız: sıradaki kazanılabilir) |
-| Rosy | Altı sap ve yaprak, diken süresince gül | Dikenlerin kalanı | 6 yaprak | 6 yaprak |
-| Skink | Ejder başlı 6 bölme | Enerji | En az biraz enerji | yok |
-| Bensen | Ortak düz çerçeve (kendi dokuları bu sürümde yok) | İki yarım | Yarım | yok |
+| Munin (detective) | Navy blue bar with an arrow tip | Charge of the strong bullet | At least 1 bullet, or charge full | 6 bullets |
+| Gratia | Sword | Energy | Full | none |
+| SuSan | Thin bar with a bow on it | Energy | Full, or held E full | 2 wings (halves of the held E) + arrow (charged attack) |
+| Tinsley | Shell chambers and gun | none | Shown by the chambers themselves | 3 chambers (a triple shot shows three shells) + charged shell |
+| Alf | Pink bar with flowers and 6 sections | Shotgun, flamethrower after a weapon change | Full* | 6 flowers, and a face that wakes up when all six are full |
+| Argos | Rifle with a dragon grip | Energy | Full | Flower: minimum cost reached |
+| Ashley | Orange rifle | Energy, flare with the 2nd weapon | Above 25%, full with the 2nd weapon | 9 swords that light up in 5 steps |
+| Bentham | Scythe | Two halves | Half | 6 points |
+| Cordelia | Chainsaw | Three stages | Full* | 2 marks + saw blade |
+| Cynthia | Orange bar with a fish tail | Energy | Full* | Bottle (fills up) |
+| Faessy | Bar with wings and flowers | Energy | The frame follows the shield, not E | Face: bar is past the half |
+| Firtho | Blade with a scissor handle | Energy | The game's threshold (55%) | none |
+| Grimm | Pistol | Two halves | Half | 3 batteries |
+| Gucia | Thin bar | Energy | Full, or ZanShin active | ZanShin bottle (fills up) |
+| Lisa | Charger | Energy | Full | 3 sections for charged attacks |
+| Lorin | Rifle | Energy | Full, or 2 orbs | 2 orbs |
+| Morgane | Dragon skeleton | Energy | 60% | none |
+| Rex | Two sticks on a chain | Two halves, red when ready | Half, or 3 stars | 3 stars (a bright hollow star can be earned next) |
+| Rosy | Six stems with petals, a rose while the thorns last | Remaining thorns | 6 petals | 6 petals |
+| Skink | 6 sections with a dragon head | Energy | Any energy at all | none |
+| Bensen | Shared plain frame (no textures of his own in this version) | Two halves | Half | none |
 
-\* Oyun bu karakterler için en az bedel tanımlamıyor. Çerçeve yalnızca çubuk tam doluyken parlar, E daha erken de kullanılabilir.
+\* The game defines no minimum cost for these characters. The frame lights up only when the bar is full, although E can be used earlier.
 
-## Dosyalar
+## Files
 
-- `src/` altında düzenlenebilir Lua kaynakları var. Her modun kendi klasörü ve farklı giriş dosyası var. Derleyici metin dosyalarının paket içindeki uzantısını .luac olarak değiştirir.
-- `inputs/` altında mevcut oyun sürümünün üç yerel Lua modülü bulunur. Oyunun kendi dosyaları oldukları için açık kaynak depoda yer almazlar, ayrıntı `inputs/README.md` içindedir. Bunlar orijinal davranışı çağırmak için gerekli ikili dosyalardır. Büyük oyun güncellemelerinden sonra uyumluluklarını kontrol et.
-- `src/Shared/Portrait.lua` yerleşim, yazı tipi ve renk işlemlerini içerir. Her mod bu kodu kendi modül adıyla paketler. `UltReady_Gauge.lua` ve `SkillCooldowns_Gauge.lua` gösterge konumlarını ve çizimlerini belirler.
-- `SkillCooldowns_State.lua` karakter kurallarını, `SkillCooldowns_Art.lua` her çubuğun parçalarını (doku, yer, boy, renk; ölçüler oyunun çubuk pikselleridir), `SkillCooldowns_Strip.lua` çizimi içerir. Parçalar düz bir sayfada birleştirilir, üçgen ağla portrenin çevresine bükülür, ekranın beş katı boyda boyanır ve yarıya bölünerek küçültülür. Oyun dokularında küçük boy (mip) bulunmadığı için bu adım tırtığı önler. Her resim bir kez boyanır; sonra yalnızca gösterilir, gizlenir veya kesilir. Bir doku bulunamazsa çubuğun yerine portrenin altında düz bir yay gelir ve günlüğe bir satır yazılır.
-- `SkillCooldowns_Menu.lua` karakter menüsünü, `SkillCooldowns_Options.lua` gizleme seçimlerini ve dosyasını içerir. İkinci göstergesi olan karakterler `SkillCooldowns_Art.lua` sonundaki `Art.extra` tablosundadır.
-- `tools/mkpak.py` ve `tools/unpak.py` yerel paketler için kullanılır. `tests/` altındaki testler Lua 5.4 ile paketlerden çıkan gerçek dosyaları sahte oyun ortamında çalıştırır.
-- `dist/` ve `backups/` depoda yoktur. `dist/` altında Aurora klasörleri ve ayrı ZIP dosyaları oluşur. Ana çalışma klasöründeki `backups/` dizini önceki sürümleri saklar. Kaynak arşivinde derlenmiş modların yedekleri yoktur.
+- `src/` holds the editable Lua sources. Each mod has its own folder and its own entry file. The build renames the text files to `.luac` inside the package.
+- `inputs/` is the place for three compiled Lua modules of the current game version. The mods need them to call the original behaviour. They are the game's own files and not part of this repository, see [`inputs/README.md`](inputs/README.md). Check that they still match after a large game update.
+- `src/Shared/Portrait.lua` contains layout, font and colour helpers. Ult Ready and Skill Cooldowns each package a copy under their own module name. `UltReady_Gauge.lua` and `SkillCooldowns_Gauge.lua` place and draw the indicators.
+- `SkillCooldowns_State.lua` contains the rules of the characters. `SkillCooldowns_Art.lua` lists the parts of every bar: texture, position, size and colour, measured in the game's bar pixels.
+- `SkillCooldowns_Strip.lua` does the drawing. The parts are put together on a flat sheet, bent around the portrait with a triangle mesh, painted at five times the screen size and halved until they fit. The game's textures have no smaller versions (mips), and this step prevents jagged edges. Each picture is painted once and afterwards only shown, hidden or clipped. If a texture is missing, a plain arc below the portrait replaces the bar and a line is written to the log.
+- `SkillCooldowns_Menu.lua` is the character menu. `SkillCooldowns_Options.lua` keeps the hidden characters and their file. The characters with a second gauge are in the `Art.extra` table at the end of `SkillCooldowns_Art.lua`.
+- `tools/mkpak.py` and `tools/unpak.py` write and read the local packages. The tests in `tests/` run the real files from the packages with Lua 5.4 in a fake game environment.
+- `dist/` is created by the build and contains the Aurora folders and separate ZIP files. It is not part of the repository.
 
-## Yeniden derleme ve test
+## Building and testing
 
-Python 3 yeterli. Testler Lupa 2.9 (Lua 5.4) kullanır: `pip install lupa`. Yerel çalışma klasöründe Windows ve Python 3.13 x64 için `deps/` içinde hazır bir kopya vardır, depoda yoktur.
+You need Python 3. The tests use Lupa 2.9 (Lua 5.4): `pip install lupa`.
 
-Proje kökünde tam derleme ve yedi mod kombinasyonunun testi
+This command, run in this folder, builds all mods and tests all seven combinations of them:
 
 ```powershell
 python .\tools\build.py
 ```
 
-Derleme araçları oyundaki dosyaları değiştirmez. Kurulum için oyun kapalıyken istediğin modun `dist` altındaki klasörünü AuroraMods'a kopyala. Aynı modun iki sürümünü birden etkinleştirme. Kurulu paketlerle derlemeyi karşılaştırmak için proje kökünde şu komutu çalıştırabilirsin.
+The build does not change any game files. To install a mod, close the game and copy the mod's folder from `dist` to `AuroraMods`. Do not enable two versions of the same mod. This command compares the installed packages with the build:
 
 ```powershell
-python .\tools\build.py --verify "<oyun klasörü>\SilverPalace\Content\Paks\AuroraMods"
+python .\tools\build.py --verify "<game folder>\SilverPalace\Content\Paks\AuroraMods"
 ```
 
-## Oyun içi kontrol
+## Checking in the game
 
-Aurora'yı yeniden başlatıp modları etkinleştir. Savaşta ulti kullandıktan sonra başka karaktere geç. Üstteki sayı hem sahada hem yedekte azalmalı ve süre bitince kaybolmalı. Enerji önce dolarsa süre bitene kadar elmas görünmemeli. Mermi harcayınca çubuğun yanındaki mermiler tek tek sönmeli. E becerisi düzenli dolmayan bir karakterde saniye görmemen normaldir. Hata oluşursa oyunun Saved dizinindeki UltReady/log.txt ve SkillCooldowns/log.txt dosyalarına bakabilirsin.
+1. Restart Aurora and enable the mods.
+2. Use an ultimate in a fight and swap to another character. The number above the portrait must count down on the field and in reserve, and disappear when the time is over. If the energy is full first, the diamond must wait for the end of the cooldown.
+3. Fire bullets. The bullets beside the bar must go out one by one.
+
+It is normal to see no seconds for a character whose E does not recharge steadily. If something goes wrong, look at `UltReady/log.txt` and `SkillCooldowns/log.txt` in the game's Saved folder.

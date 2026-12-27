@@ -29,7 +29,7 @@ python tools/build.py
 
 The build also needs three compiled scripts from your own copy of the game. They are not part of this repository, see [`inputs/README.md`](SilverPalaceHUD/inputs/README.md). The result is written to `SilverPalaceHUD/dist/`: copy a mod's folder from there into `SilverPalace/Content/Paks/AuroraMods` while the game is closed.
 
-Details about the rules of every character, the drawing and the tests are in the [project README](SilverPalaceHUD/README.md) (Turkish).
+Details about the rules of every character, the drawing and the tests are in the [project README](SilverPalaceHUD/README.md).
 
 ## Disclaimer
 
