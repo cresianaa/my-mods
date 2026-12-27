@@ -1,0 +1,16 @@
+# Compiled scripts of the game itself. They belong to its publisher.
+*.luac
+
+# Built packages contain those scripts as well.
+dist/
+*.pak
+*.ucas
+*.utoc
+*.zip
+
+# Local only
+backups/
+preview/
+deps/
+__pycache__/
+*.pyc
