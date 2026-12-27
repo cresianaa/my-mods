@@ -4,8 +4,8 @@
 -- looks like coloured noise. Each picture is painted once: the layers go on a
 -- flat sheet, a mesh bends that sheet, and the result is halved to screen size.
 -- After that a portrait only shows, hides and clips finished pictures.
-local HUD = require("SkillCooldowns_Portrait")
-local Art = require("SkillCooldowns_Art")
+local HUD = require("ChargeReady_Portrait")
+local Art = require("ChargeReady_Art")
 local Strip = {}
 
 -- HUD units around the centre of a reserve portrait (radius 55.5)

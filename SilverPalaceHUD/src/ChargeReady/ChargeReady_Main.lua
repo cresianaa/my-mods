@@ -1,14 +1,14 @@
 -- Every party portrait wears the skill bar of its character.
 -- Ctrl + Insert toggles them independently of Ult Ready and Swap Ready.
 -- Ctrl + Delete opens the menu that hides single characters.
-local State = require("SkillCooldowns_State")
-local Gauge = require("SkillCooldowns_Gauge")
-local Strip = require("SkillCooldowns_Strip")
-local HUD = require("SkillCooldowns_Portrait")
-local Art = require("SkillCooldowns_Art")
-local Options = require("SkillCooldowns_Options")
-local Menu = require("SkillCooldowns_Menu")
-local Skills = { VERSION = "2.2.0", enabled = true }
+local State = require("ChargeReady_State")
+local Gauge = require("ChargeReady_Gauge")
+local Strip = require("ChargeReady_Strip")
+local HUD = require("ChargeReady_Portrait")
+local Art = require("ChargeReady_Art")
+local Options = require("ChargeReady_Options")
+local Menu = require("ChargeReady_Menu")
+local Skills = { VERSION = "2.3.0", enabled = true }
 local views = setmetatable({}, {__mode = "k"})
 Skills.Views = views
 local errors = 0
@@ -16,7 +16,7 @@ local function log(err)
     if errors >= 4 then return end
     errors = errors + 1
     pcall(function()
-        _SP.LoadManager:SaveStringToFile("SkillCooldowns/log.txt", Skills.VERSION .. " " .. tostring(err),
+        _SP.LoadManager:SaveStringToFile("ChargeReady/log.txt", Skills.VERSION .. " " .. tostring(err),
             _SP.PathUtil.DirectoryType.Saved)
     end)
 end
@@ -138,7 +138,7 @@ local function keys(self)
     if toggle then
         Skills.enabled = not Skills.enabled
         if not Skills.enabled then clearAll() end
-        _SP.ModuleManager.CurrentModule.SubModules.Popup:ShowToastWidget("Skill Cooldowns: " .. (Skills.enabled and "ON" or "OFF"))
+        _SP.ModuleManager.CurrentModule.SubModules.Popup:ShowToastWidget("Charge Ready: " .. (Skills.enabled and "ON" or "OFF"))
     end
     if menu then
         if Menu.isOpen() then return Menu.close() end
@@ -149,10 +149,10 @@ end
 
 local function tick(self, dt)
     if not Skills.enabled then return end
-    self.SkillCooldownsElapsed = (self.SkillCooldownsElapsed or 0) + dt
-    if self.SkillCooldownsElapsed < 0.095 then return end
-    local elapsed = self.SkillCooldownsElapsed
-    self.SkillCooldownsElapsed = 0
+    self.ChargeReadyElapsed = (self.ChargeReadyElapsed or 0) + dt
+    if self.ChargeReadyElapsed < 0.095 then return end
+    local elapsed = self.ChargeReadyElapsed
+    self.ChargeReadyElapsed = 0
     local panel, control = sources(self)
     if not panel or panel.bIsWantedPoster or not self.CharacterInfo then return clearAll() end
     for _, head in pairs(panel.HeadControllerList) do
@@ -165,10 +165,10 @@ local function tick(self, dt)
 end
 
 function Skills.Install(RoleWeapon)
-    if rawget(RoleWeapon, "SkillCooldownsInstalled") then return end
+    if rawget(RoleWeapon, "ChargeReadyInstalled") then return end
     local original, stop = RoleWeapon.OnCoreTick, RoleWeapon.OnUnInitialize
     if not original or not stop then return end
-    rawset(RoleWeapon, "SkillCooldownsInstalled", true)
+    rawset(RoleWeapon, "ChargeReadyInstalled", true)
     RoleWeapon.OnCoreTick = function(self, dt, ...)
         original(self, dt, ...)
         local ok, err = pcall(keys, self)
@@ -187,7 +187,7 @@ function Skills.Install(RoleWeapon)
         end
         State.forget()
         held = {}
-        self.SkillCooldownsElapsed = nil
+        self.ChargeReadyElapsed = nil
         return stop(self, ...)
     end
 end

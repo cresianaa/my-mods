@@ -6,6 +6,6 @@ Each mod replaces one script of the game with a small wrapper and calls the orig
 | --- | --- |
 | `SwapReady_OrigHeadList.luac` | `Module/CommonSubModule/SubModule_UIController/Controller/Battle/c_UMG_MainHeadList_New_V2` |
 | `UltReady_OrigMainHead.luac` | `Module/CommonSubModule/SubModule_UIController/Controller/Battle/lt_Common_MainHead` |
-| `SkillCooldowns_OrigRoleWeapon.luac` | `Module/CommonSubModule/SubModule_UIController/ModuleSystem/s_CSM_UIC_RoleWeapon` |
+| `ChargeReady_OrigRoleWeapon.luac` | `Module/CommonSubModule/SubModule_UIController/ModuleSystem/s_CSM_UIC_RoleWeapon` |
 
 A game update can change these scripts. Replace the files after an update, otherwise the mods bring back the old version of that script.

@@ -2,14 +2,14 @@
 -- Portraits in circles, the team on the field first, then everyone in the game. A
 -- click on a portrait hides or shows that character; the small circle beside it is
 -- the second gauge (bullets, flowers, ...) and switches on its own. Hidden is grey.
-local HUD = require("SkillCooldowns_Portrait")
-local Art = require("SkillCooldowns_Art")
-local Strip = require("SkillCooldowns_Strip")
-local Options = require("SkillCooldowns_Options")
+local HUD = require("ChargeReady_Portrait")
+local Art = require("ChargeReady_Art")
+local Strip = require("ChargeReady_Strip")
+local Options = require("ChargeReady_Options")
 local Menu = {}
 
 -- the game counts who asked for the mouse pointer; this is our name there
-local OWNER = "SkillCooldowns"
+local OWNER = "ChargeReady"
 local LAYER = 900
 
 -- lengths are pixels of a 1080p screen

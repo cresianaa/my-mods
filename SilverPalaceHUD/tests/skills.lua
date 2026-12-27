@@ -1,9 +1,9 @@
 local Original = require("s_CSM_UIC_RoleWeapon")
-local Skills = require("SkillCooldowns_Main")
-local State = require("SkillCooldowns_State")
-local Art = require("SkillCooldowns_Art")
-local Strip = require("SkillCooldowns_Strip")
-assert(rawget(Original,"SkillCooldownsInstalled"))
+local Skills = require("ChargeReady_Main")
+local State = require("ChargeReady_State")
+local Art = require("ChargeReady_Art")
+local Strip = require("ChargeReady_Strip")
+assert(rawget(Original,"ChargeReadyInstalled"))
 Skills.Install(Original)
 
 -- a fake renderer: counts targets and refuses unbalanced or misplaced drawing

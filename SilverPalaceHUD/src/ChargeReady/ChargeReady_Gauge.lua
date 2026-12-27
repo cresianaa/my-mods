@@ -1,5 +1,5 @@
-local HUD = require("SkillCooldowns_Portrait")
-local Strip = require("SkillCooldowns_Strip")
+local HUD = require("ChargeReady_Portrait")
+local Strip = require("ChargeReady_Strip")
 local Gauge = {}
 local ice = {0.83, 0.95, 1}
 

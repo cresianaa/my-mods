@@ -9,7 +9,7 @@ UE.USlateBlueprintLibrary = {
         return {X=210+x*math.cos(angle)-y*math.sin(angle), Y=810+x*math.sin(angle)+y*math.cos(angle)}
     end,
 }
-for _,name in ipairs({"SkillCooldowns","UltReady"}) do
+for _,name in ipairs({"ChargeReady","UltReady"}) do
     if src(name.."_Gauge") then
         local HUD = require(name.."_Portrait")
         local Gauge = require(name.."_Gauge")
@@ -34,7 +34,7 @@ for _,name in ipairs({"SkillCooldowns","UltReady"}) do
                     local y=UE.USlateBlueprintLibrary.LocalToAbsolute({}, {X=-sn+cs*shear,Y=cs+sn*shear})
                     assert(math.abs(x.Y-810)<0.001 and math.abs(y.X-210)<0.001, "parent skew")
                     assert(g.root.Slot.p.X==layout.x and g.root.Slot.p.Y==layout.y)
-                    if name=="SkillCooldowns" then
+                    if name=="ChargeReady" then
                         -- the time: below the key prompt, left of the end of the bar, off the portrait
                         local x,y=g.timer.Slot.p.X-g.cx,g.timer.Slot.p.Y-g.cy
                         assert(g.timer.Font.Size*scale>=6.4 and g.timer.Slot.align.X==1 and g.timer.Font.OutlineSettings.OutlineSize==2)

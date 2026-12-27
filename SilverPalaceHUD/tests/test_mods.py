@@ -136,7 +136,7 @@ def check(name, cond):
 
 
 ev = lua.eval
-if 'UltReady_Main' in files or 'SkillCooldowns_Main' in files:
+if 'UltReady_Main' in files or 'ChargeReady_Main' in files:
     lua.execute(open(os.path.join(S,'tests','layout.lua'),encoding='utf8').read())
 if 'UltReady_Main' in files:
     lua.execute('U = require("UltReady_Main") V = U.Views')
@@ -257,7 +257,7 @@ function grey(i) return heads[i].WidgetBP.Image_HeadIcon.params.Desaturation or 
     check('on again: grey', ev('Swap.enabled and toasts[2] == "Swap Ready: ON"') and ev('grey(3)') == 1)
     lua.execute('Swap.Stop(panel)')
     check('stops', ev('panel.SwapReadyTick == nil'))
-if 'SkillCooldowns_Main' in files:
+if 'ChargeReady_Main' in files:
     lua.execute(open(os.path.join(S,'tests','skills.lua'),encoding='utf8').read())
     lua.execute(open(os.path.join(S,'tests','menu.lua'),encoding='utf8').read())
 check('no errors logged', ev('#saved') == 0)

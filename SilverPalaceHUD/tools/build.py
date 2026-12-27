@@ -10,9 +10,9 @@ import mkpak
 ROOT = Path(__file__).resolve().parents[1]
 MOUNT = '../../../SilverPalace/Content/ScriptBytecode/PC/'
 MODS = {
-  'SwapReady': ('swap_ready', 'Swap Ready', 'Greys out a party portrait while a swap to that character is not possible. Ctrl+Home turns it on and off in game.'),
-  'UltReady': ('ult_ready', 'Ult Ready', 'Bolder champagne arc above each portrait. Cooldown shows hundredths in the last two seconds. Ctrl+End toggles the display.'),
-  'SkillCooldowns': ('skill_cooldowns', 'Skill Cooldowns', 'Every party portrait wears the skill bar of its character, bent around its right side and drawn with the game textures: sword, bow, shells, batteries, petals... The frame lights up when E is ready. Ctrl+Delete opens the character menu, Ctrl+Insert toggles the display.'),
+  'SwapReady': ('swap_ready', 'Swap Ready', 'Greys out the portraits of the other characters while you cannot swap to them. Ctrl+Home: on / off.'),
+  'UltReady': ('ult_ready', 'Ult Ready', 'Shows the ultimate charge and cooldown above each portrait, and a diamond when the ultimate is ready. Ctrl+End: on / off.'),
+  'ChargeReady': ('charge_ready', 'Charge Ready', 'Extra indicator for E: the charge bar of each character around its portrait, with bullets and other extras, and the time left until the hold ability is ready. Ctrl+Insert: on / off. Ctrl+Delete: character menu.'),
 }
 
 def run(args, **kw):
@@ -34,7 +34,7 @@ def build(name, scratch):
     inputs = list((ROOT/'inputs').glob(f'{name}_Orig*.luac'))
     assert len(inputs)==1, f'inputs/{name}_Orig*.luac is missing, see inputs/README.md'
     entries[inputs[0].name]=inputs[0].read_bytes()
-    if name in ('SkillCooldowns', 'UltReady'):
+    if name in ('ChargeReady', 'UltReady'):
         entries[f'{name}_Portrait.luac']=(ROOT/'src/Shared/Portrait.lua').read_bytes()
     assert all(n.endswith('.luac') for n in entries)
     assert all(b'ImportFileAsTexture2D' not in data and b'.png' not in data.lower()
@@ -47,7 +47,7 @@ def build(name, scratch):
     if not icon.exists() or icon.read_bytes()!=icon_data:
         icon.write_bytes(icon_data)
     manifest=inner/'mod.json'
-    manifest.write_bytes((json.dumps(dict(Name=title,Version=version,Author='Local Custom',Description=description),indent=4)+'\n').encode())
+    manifest.write_bytes((json.dumps(dict(Name=title,Version=version,Author='discord:cresi',Description=description),indent=4)+'\n').encode())
     extracted = unpack(pak, scratch/name)
     assert {p.name:p.read_bytes() for p in extracted.iterdir()}==entries
     archive=ROOT/'dist'/f'{name}-{version}.zip'

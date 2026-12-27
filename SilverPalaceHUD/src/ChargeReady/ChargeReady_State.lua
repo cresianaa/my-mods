@@ -5,7 +5,7 @@
 --   ready    E can be used now
 --   charged  its strong form (charged shot, long press, second stage) is ready
 --   goal     share at which E becomes usable; nil = never estimate a time
---   pips     one value per lamp of the bar in SkillCooldowns_Art: 0, 1, a fraction or "next"
+--   pips     one value per lamp of the bar in ChargeReady_Art: 0, 1, a fraction or "next"
 --   art      the bar to draw when it is not the character's usual one
 local State = {}
 local FULL = 0.99

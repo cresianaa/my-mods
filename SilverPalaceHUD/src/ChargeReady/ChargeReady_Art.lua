@@ -1,5 +1,5 @@
 -- The skill bar of every character, rebuilt from the game's own textures with the
--- positions and sizes of the game's own widgets. SkillCooldowns_Strip bends it
+-- positions and sizes of the game's own widgets. ChargeReady_Strip bends it
 -- around the portrait; nothing is shipped with the mod.
 --
 -- Coordinates are the game's bar pixels: x runs along the bar, y down, 0,0 is the

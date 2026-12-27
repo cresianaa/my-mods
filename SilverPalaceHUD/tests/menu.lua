@@ -1,20 +1,20 @@
 -- The menu behind Ctrl + Delete, driven through the installed class. Runs after
 -- skills.lua and uses its fake renderer.
 local Original = require("s_CSM_UIC_RoleWeapon")
-local Skills = require("SkillCooldowns_Main")
-local Menu = require("SkillCooldowns_Menu")
-local Options = require("SkillCooldowns_Options")
-local Art = require("SkillCooldowns_Art")
+local Skills = require("ChargeReady_Main")
+local Menu = require("ChargeReady_Menu")
+local Options = require("ChargeReady_Options")
+local Art = require("ChargeReady_Art")
 
 local files, writes, pointer, hosts = {}, 0, {}, {}
 local note = _SP.LoadManager.SaveStringToFile
 _SP.LoadManager.SaveStringToFile = function(self, name, body, where)
-    if name ~= "SkillCooldowns/hidden.txt" then return note(self, name, body, where) end
+    if name ~= "ChargeReady/hidden.txt" then return note(self, name, body, where) end
     assert(where == 1)
     files[name], writes = body, writes + 1
 end
 _SP.LoadManager.LoadFileToString = function(_, name, tag, where) assert(tag and where == 1) return files[name] or "" end
-_SP.SPUtil.ShowMouseCursor = function(show, owner) assert(owner == "SkillCooldowns") pointer[#pointer + 1] = show end
+_SP.SPUtil.ShowMouseCursor = function(show, owner) assert(owner == "ChargeReady") pointer[#pointer + 1] = show end
 local events, lastEvent = {}, 0
 _SP.DelegateEntry = {
     RegisterMulticastCPPDelegate = function(_, delegate, owner, act)
@@ -141,7 +141,7 @@ local munin, twin = token("Munin"), token("Munin", 2)
 click(munin.badge)
 assert(grey(munin.badge) and grey(twin.badge) and not grey(munin.portrait) and munin.portrait.face.params.Desaturation == 0)
 local v = view(1).layers[1].view
-assert(view(1).shown and shown(v.main) and not shown(v.front) and files["SkillCooldowns/hidden.txt"] == "Munin.extra\n")
+assert(view(1).shown and shown(v.main) and not shown(v.front) and files["ChargeReady/hidden.txt"] == "Munin.extra\n")
 click(munin.portrait)
 assert(grey(munin.portrait) and grey(twin.portrait) and munin.portrait.face.params.Desaturation == 1 and not view(1).shown)
 assert(view(1).layers[1].root.vis == 1 and view(1).layers[2].root.vis == 1 and view(2).shown)
@@ -152,7 +152,7 @@ assert(not grey(munin.portrait) and not grey(munin.badge) and shown(v.main) and 
 click(token("Gratia").portrait)
 assert(not view(3).shown and token("Gratia").badge == nil)
 click(token("Rex").portrait)
-assert(files["SkillCooldowns/hidden.txt"] == "Gratia\nRex\nRex.extra\n", files["SkillCooldowns/hidden.txt"])
+assert(files["ChargeReady/hidden.txt"] == "Gratia\nRex\nRex.extra\n", files["ChargeReady/hidden.txt"])
 print("ok   portrait hides a character, small circle only the second gauge, grey and saved")
 
 m.circles[1].button.over = true run()

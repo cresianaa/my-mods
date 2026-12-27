@@ -1,8 +1,8 @@
--- What the player switched off in the menu, kept in Saved/SkillCooldowns/hidden.txt.
+-- What the player switched off in the menu, kept in Saved/ChargeReady/hidden.txt.
 -- One word per line: "Munin" hides that character's bar, "Munin.extra" the second
 -- gauge beside it. A missing or empty file shows everything.
 local Options = {}
-local FILE = "SkillCooldowns/hidden.txt"
+local FILE = "ChargeReady/hidden.txt"
 local hidden
 
 local function key(name, part)
@@ -12,7 +12,7 @@ end
 local function load()
     hidden = {}
     local ok, text = pcall(function()
-        return _SP.LoadManager:LoadFileToString(FILE, "SkillCooldowns", _SP.PathUtil.DirectoryType.Saved)
+        return _SP.LoadManager:LoadFileToString(FILE, "ChargeReady", _SP.PathUtil.DirectoryType.Saved)
     end)
     if ok and type(text) == "string" then
         for word in text:gmatch("[%w_%.]+") do hidden[word] = true end

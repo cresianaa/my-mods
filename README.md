@@ -6,9 +6,11 @@ A collection of my game mods, sorted by game. Every mod has its own page with pi
 
 ### Silver Palace
 
+Loaded by [Aurora Launcher](https://github.com/Daturaxoxo/Aurora).
+
 - [Swap Ready](SilverPalaceHUD/README.md#swap-ready)
 - [Ult Ready](SilverPalaceHUD/README.md#ult-ready)
-- [Skill Cooldowns](SilverPalaceHUD/README.md#skill-cooldowns)
+- [Charge Ready](SilverPalaceHUD/README.md#charge-ready)
 
 ## Downloads
 
