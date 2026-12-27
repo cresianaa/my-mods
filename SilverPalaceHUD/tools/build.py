@@ -53,9 +53,12 @@ def build(name, scratch):
     archive=ROOT/'dist'/f'{name}-{version}.zip'
     with ZipFile(archive,'w',compression=ZIP_DEFLATED) as z:
         for p in (icon,manifest,pak):
-            z.write(p,p.relative_to(base.parent))
+            z.write(p,p.relative_to(base))
+    # Aurora imports a ZIP into a new folder with the name of the ZIP. It looks for icon.png
+    # right there and for mod.json there or one folder below, so no extra folder around them.
     with ZipFile(archive) as z:
-        assert len(z.namelist()) == 3 and z.testzip() is None
+        assert sorted(z.namelist()) == sorted(['icon.png',f'{title}/mod.json',f'{title}/{pak.name}'])
+        assert z.testzip() is None and z.read(f'{title}/{pak.name}') == pak.read_bytes()
     print(name,version,len(entries),'verified files',flush=True)
     return extracted
 

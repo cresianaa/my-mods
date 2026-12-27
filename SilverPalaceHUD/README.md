@@ -37,8 +37,8 @@ Extra indicator for E: the charge bar of each character around its portrait, wit
 ## Installing
 
 1. Install [Aurora Launcher](https://github.com/Daturaxoxo/Aurora) and close the game.
-2. Extract the ZIP file into `<game folder>\SilverPalace\Content\Paks\AuroraMods`.
-3. Start [Aurora Launcher](https://github.com/Daturaxoxo/Aurora) and enable the mod.
+2. Import the ZIP file in the mod manager of [Aurora Launcher](https://github.com/Daturaxoxo/Aurora). Do not unpack it.
+3. Make sure the mod is enabled and start the game.
 
 Each download contains the original game script that the mod wraps, taken from the game version of 27 December 2026. If something breaks after a game update, disable the mod until there is a new build.
 
