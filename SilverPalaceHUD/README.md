@@ -1,14 +1,41 @@
 # Silver Palace HUD
 
-Lua sources, drawing code, build tools and offline tests of three Aurora mods. Each mod works on its own.
+Three independent mods for the party panel of Silver Palace, loaded by Aurora. They only draw information the game already has on the client. They change no gameplay values and send nothing.
 
-| Mod | Keys | What it does |
-| --- | --- | --- |
-| Swap Ready 1.1.1 | Ctrl + Home | Greys out the portrait of a character you cannot swap to. |
-| Ult Ready 1.8.0 | Ctrl + End | Shows a champagne-coloured arc above the portrait, a timer with hundredths in the last two seconds, and a steady diamond when the ultimate is ready. |
-| Skill Cooldowns 2.2.0 | Ctrl + Insert, menu: Ctrl + Delete | Shrinks each character's own in-game skill bar (sword, bow, shell chambers, rose...) and bends it around the right side of the portrait. The menu hides single characters. |
+![All three mods on the party panel](docs/party-panel.png)
 
-The on/off keys last for the game session. The choices in the menu are permanent. To switch a mod on or off for good, use Aurora. The mods do not need a diagnostic mode.
+## Swap Ready
+
+Greys out the portrait of a character you cannot swap to.
+
+- Key: Ctrl + Home
+- [Download Swap Ready 1.1.1](https://github.com/cresianaa/my-mods/releases/download/swap-ready-1.1.1/SwapReady-1.1.1.zip)
+
+## Ult Ready
+
+Shows a champagne-coloured arc above the portrait, a timer with hundredths in the last two seconds, and a steady diamond when the ultimate is ready.
+
+- Key: Ctrl + End
+- [Download Ult Ready 1.8.0](https://github.com/cresianaa/my-mods/releases/download/ult-ready-1.8.0/UltReady-1.8.0.zip)
+
+## Skill Cooldowns
+
+Shrinks each character's own in-game skill bar (sword, bow, shell chambers, rose...) and bends it around the right side of the portrait. The [menu](#character-menu) hides single characters.
+
+- Keys: Ctrl + Insert, menu: Ctrl + Delete
+- [Download Skill Cooldowns 2.2.0](https://github.com/cresianaa/my-mods/releases/download/skill-cooldowns-2.2.0/SkillCooldowns-2.2.0.zip)
+
+![Character menu](docs/menu.png)
+
+## Installing
+
+1. Close the game.
+2. Extract the ZIP file into `<game folder>\SilverPalace\Content\Paks\AuroraMods`.
+3. Start Aurora and enable the mod.
+
+The on/off keys last for the game session. The choices in the menu are permanent. To switch a mod on or off for good, use Aurora.
+
+Each download contains the original game script that the mod wraps, taken from the game version of 27 December 2026. A game update can change that script. If something breaks after an update, disable the mod until there is a new build.
 
 ## Indicators
 
@@ -71,11 +98,11 @@ The "Ready" column is the condition for the bright frame. The names are the game
 - `SkillCooldowns_Strip.lua` does the drawing. The parts are put together on a flat sheet, bent around the portrait with a triangle mesh, painted at five times the screen size and halved until they fit. The game's textures have no smaller versions (mips), and this step prevents jagged edges. Each picture is painted once and afterwards only shown, hidden or clipped. If a texture is missing, a plain arc below the portrait replaces the bar and a line is written to the log.
 - `SkillCooldowns_Menu.lua` is the character menu. `SkillCooldowns_Options.lua` keeps the hidden characters and their file. The characters with a second gauge are in the `Art.extra` table at the end of `SkillCooldowns_Art.lua`.
 - `tools/mkpak.py` and `tools/unpak.py` write and read the local packages. The tests in `tests/` run the real files from the packages with Lua 5.4 in a fake game environment.
-- `dist/` is created by the build and contains the Aurora folders and separate ZIP files. It is not part of the repository.
+- `dist/` is created by the build and contains the Aurora folders and separate ZIP files. It is not part of the repository. The ZIP files are published as [releases](https://github.com/cresianaa/my-mods/releases).
 
 ## Building and testing
 
-You need Python 3. The tests use Lupa 2.9 (Lua 5.4): `pip install lupa`.
+You need Python 3 and the three game scripts described in [`inputs/README.md`](inputs/README.md). The tests use Lupa 2.9 (Lua 5.4): `pip install lupa`.
 
 This command, run in this folder, builds all mods and tests all seven combinations of them:
 
